@@ -160,13 +160,20 @@ def table_flowable(headers: Iterable[str], rows: Iterable[Iterable[Any]], widths
     return table
 
 
-def requirement_rows(final_package_ready: bool) -> list[dict[str, str]]:
+def requirement_rows(final_package_ready: bool, github_url: str | None = None) -> list[dict[str, str]]:
     """Return status rows aligned to the official Project No. 10 brief."""
 
     package_status = "PASS" if final_package_ready else "PENDING"
     package_note = (
         "Exactly four checked portal files are present in FINAL_SUBMISSION/."
         if final_package_ready else "Final four-file portal folder will be assembled after artifact validation."
+    )
+    github_url = github_url.rstrip("/") if github_url else None
+    github_status = "PASS" if github_url else "PARTIAL"
+    github_evidence = f"README.md; scripts/; PROJECT_STATUS.md; {github_url}" if github_url else "README.md; scripts/; PROJECT_STATUS.md"
+    github_note = (
+        f"Repository published and main branch verified at {github_url}; repository visibility is private."
+        if github_url else "Local repository and reproducible source are prepared; GitHub publishing requires authenticated, user-authorized remote creation."
     )
     return [
         {"Requirement_ID": "FR-01", "Requirement": "Use verified IBM HR employee attrition data", "Planned_Evidence": "data/DATA_SOURCE.md; data/raw/IBM_HR_Employee_Attrition.csv", "Status": "PASS", "Notes": "Source hash, 1,470 records, and 35 original columns verified."},
@@ -176,12 +183,12 @@ def requirement_rows(final_package_ready: bool) -> list[dict[str, str]]:
         {"Requirement_ID": "FR-05", "Requirement": "Provide Oracle-compatible implementation", "Planned_Evidence": "sql/; scripts/validate_sql_powerbi_assets.py", "Status": "PARTIAL", "Notes": "DDL, load guide, queries, views, and static validation are present; native Oracle execution is NOT EXECUTED."},
         {"Requirement_ID": "FR-06", "Requirement": "Provide Power BI HR dashboard materials", "Planned_Evidence": "powerbi/; powerbi/Dashboard_Setup_Guide.md", "Status": "PARTIAL", "Notes": "DAX, Power Query, theme, dashboard spec, and preview are present; native PBIX authoring is BLOCKED by unavailable Power BI Desktop."},
         {"Requirement_ID": "FR-07", "Requirement": "Test mandatory edge cases", "Planned_Evidence": "outputs/test_results.csv; outputs/Test_Report.pdf", "Status": "PASS", "Notes": "All 16 automated tests cover missing tenure, salary outliers, single-employee departments, and additional safeguards."},
-        {"Requirement_ID": "FR-08", "Requirement": "Deliver reports, presentation, viva material and demo guidance", "Planned_Evidence": "docs/; presentation/; demo/; outputs/", "Status": "PASS", "Notes": "Reports, PPTX/PDF, viva PDF, and recording guidance are present; no unrecorded video is claimed."},
+        {"Requirement_ID": "FR-08", "Requirement": "Deliver reports, presentation, viva material and demo video", "Planned_Evidence": "docs/; presentation/; demo/; outputs/", "Status": "PARTIAL", "Notes": "Reports, PPTX/PDF, viva PDF, and recording guidance are present; a genuine recorded demo video remains pending."},
         {"Requirement_ID": "FR-09", "Requirement": "Prepare four portal submission files", "Planned_Evidence": "FINAL_SUBMISSION/; outputs/final_submission_validation.json", "Status": package_status, "Notes": package_note},
-        {"Requirement_ID": "FR-10", "Requirement": "Supply reproducible source and GitHub-ready repository", "Planned_Evidence": "README.md; scripts/; PROJECT_STATUS.md", "Status": "PARTIAL", "Notes": "Local repository and reproducible source are prepared; GitHub publishing requires authenticated, user-authorized remote creation."},
+        {"Requirement_ID": "FR-10", "Requirement": "Supply reproducible source and GitHub-ready repository", "Planned_Evidence": github_evidence, "Status": github_status, "Notes": github_note},
         {"Requirement_ID": "NFR-01", "Requirement": "Reproducible execution", "Planned_Evidence": "README.md; scripts/run_analysis.py; scripts/run_tests.py", "Status": "PASS", "Notes": "Pipeline, notebook, tests, document builders, and final checks are retained as source."},
         {"Requirement_ID": "NFR-02", "Requirement": "Professional and accessible visual design", "Planned_Evidence": "docs/; presentation/; powerbi/theme.json", "Status": "PASS", "Notes": "Navy, teal, slate corporate system with rendered visual QA evidence."},
-        {"Requirement_ID": "NFR-03", "Requirement": "Document unavailable external steps honestly", "Planned_Evidence": "PROJECT_STATUS.md; docs/Viva_Preparation.pdf; demo/", "Status": "PASS", "Notes": "Oracle, PBIX, GitHub, and demo-video claims distinguish prepared assets from unavailable execution."},
+        {"Requirement_ID": "NFR-03", "Requirement": "Document unavailable external steps honestly", "Planned_Evidence": "PROJECT_STATUS.md; docs/Viva_Preparation.pdf; demo/", "Status": "PASS", "Notes": "Oracle, PBIX, and demo-video claims distinguish prepared assets from unavailable execution; GitHub publication is verified separately."},
     ]
 
 
@@ -241,7 +248,7 @@ def build_insights_report(style: dict[str, ParagraphStyle]) -> Path:
     return target
 
 
-def build_acceptance_report(rows: list[dict[str, str]], style: dict[str, ParagraphStyle]) -> Path:
+def build_acceptance_report(rows: list[dict[str, str]], style: dict[str, ParagraphStyle], github_url: str | None = None) -> Path:
     """Produce a clear acceptance report that preserves external gaps."""
 
     target = OUTPUTS / "Acceptance_Criteria_Report.pdf"
@@ -250,7 +257,11 @@ def build_acceptance_report(rows: list[dict[str, str]], style: dict[str, Paragra
     story.extend([
         Paragraph("Assessment outcome", style["h1"]),
         Paragraph(f"Verified matrix totals: {status_counts.get('PASS', 0)} PASS, {status_counts.get('PARTIAL', 0)} PARTIAL, and {status_counts.get('PENDING', 0)} PENDING requirement(s).", style["body"]),
-        Paragraph("PARTIAL items are not marked as fully delivered: native Oracle execution has not run, Power BI Desktop is unavailable for a genuine PBIX file, and GitHub publication has not been authorized/authenticated. The demo folder is a recording guide, not a claimed MP4.", style["body"]),
+        Paragraph(
+            "PARTIAL items are not marked as fully delivered: native Oracle execution has not run, Power BI Desktop is unavailable for a genuine PBIX file, and the demo folder is a recording guide rather than a claimed MP4. "
+            + (f"GitHub publication is verified at {github_url}." if github_url else "GitHub publication has not been authorized/authenticated."),
+            style["body"],
+        ),
         Paragraph("Evidence-by-requirement", style["h1"]),
         table_flowable(
             ["ID", "Status", "Verified evidence and qualification"],
@@ -258,7 +269,11 @@ def build_acceptance_report(rows: list[dict[str, str]], style: dict[str, Paragra
             [1.6 * cm, 2.1 * cm, 13.5 * cm], style,
         ),
         Paragraph("Manual completion checklist", style["h1"]),
-        Paragraph("1. Run the SQL scripts in an Oracle environment and retain a real execution log. 2. Use Power BI Desktop on Windows to create and validate the PBIX from the supplied DAX, Power Query, theme, and setup guide. 3. Authenticate GitHub, choose repository visibility, push the local repository, then insert the verified URL into regenerated documentation. 4. Record and review a genuine demo video using the prepared guide.", style["body"]),
+        Paragraph(
+            "1. Run the SQL scripts in an Oracle environment and retain a real execution log. 2. Use Power BI Desktop on Windows to create and validate the PBIX from the supplied DAX, Power Query, theme, and setup guide. 3. Record and review a genuine demo video using the prepared guide."
+            if github_url else "1. Run the SQL scripts in an Oracle environment and retain a real execution log. 2. Use Power BI Desktop on Windows to create and validate the PBIX from the supplied DAX, Power Query, theme, and setup guide. 3. Authenticate GitHub, choose repository visibility, push the local repository, then insert the verified URL into regenerated documentation. 4. Record and review a genuine demo video using the prepared guide.",
+            style["body"],
+        ),
     ])
     document(target, "Acceptance Criteria Report").build(story, onFirstPage=footer("Employee Attrition Analysis | Acceptance criteria"), onLaterPages=footer("Employee Attrition Analysis | Acceptance criteria"))
     return target
@@ -364,16 +379,20 @@ def build_notebook_pdf(style: dict[str, ParagraphStyle]) -> Path:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--final-package-ready", action="store_true", help="Mark the portal-folder requirement PASS only after its verifier succeeds.")
+    parser.add_argument("--github-url", help="Verified GitHub repository URL to record as published.")
+    parser.add_argument("--only", action="append", choices=("traceability", "insights", "acceptance", "code"), help="Build only the selected report section; may be repeated.")
     args = parser.parse_args()
     OUTPUTS.mkdir(parents=True, exist_ok=True)
     style = styles()
-    rows = requirement_rows(args.final_package_ready)
-    generated = [
-        write_traceability(rows, style),
-        build_insights_report(style),
-        build_acceptance_report(rows, style),
-        build_notebook_pdf(style),
-    ]
+    rows = requirement_rows(args.final_package_ready, args.github_url)
+    selected = args.only or ["traceability", "insights", "acceptance", "code"]
+    builders = {
+        "traceability": lambda: write_traceability(rows, style),
+        "insights": lambda: build_insights_report(style),
+        "acceptance": lambda: build_acceptance_report(rows, style, args.github_url),
+        "code": lambda: build_notebook_pdf(style),
+    }
+    generated = [builders[name]() for name in selected]
     print("\n".join(str(path.relative_to(ROOT)) for path in generated))
     return 0
 

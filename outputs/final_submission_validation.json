@@ -19,7 +19,7 @@
     },
     {
       "check": "size:01_SRS_Employee_Attrition.docx",
-      "bytes": 1009639,
+      "bytes": 1009651,
       "limit_bytes": 104857600,
       "passed": true
     },

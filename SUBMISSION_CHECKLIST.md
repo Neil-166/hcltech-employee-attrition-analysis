@@ -4,7 +4,7 @@ Only these four files belong in `FINAL_SUBMISSION/`.
 
 | # | Required file | Required validation | Status |
 |---|---|---|---|
-| 1 | `01_SRS_Employee_Attrition.docx` | Opens; contains complete SRS, actual results, diagrams, testing, and external-status disclosures | Passed — 1,009,639 bytes |
+| 1 | `01_SRS_Employee_Attrition.docx` | Opens; contains complete SRS, actual results, diagrams, testing, and external-status disclosures | Passed — 1,009,651 bytes |
 | 2 | `02_Project_Presentation.pdf` | Opens; professional presentation with readable charts and no layout defects | Passed — 18 pages, 653,150 bytes |
 | 3 | `03_Python_Code_With_Output.pdf` | Opens; executed notebook code, outputs, charts, manual verification, tests, and conclusion | Passed — 40 pages, 2,279,901 bytes |
 | 4 | `04_Employee_Attrition_Dataset.csv` | Opens; cleaned dataset used for analysis | Passed — 1,470 rows × 42 columns, 315,807 bytes |

@@ -929,7 +929,10 @@ def build_data_quality_report(evidence: Evidence) -> Path:
     report.heading("7. Remaining Limitations")
     report.bullet("The dataset supports descriptive analysis. It does not prove that a single attribute causes employee attrition.")
     report.bullet("Monthly income is presented as supplied by the dataset. This report does not assume a currency unit that the source does not document.")
-    report.bullet("External Oracle execution, native Power BI validation, GitHub publication, and demo-video recording require their respective tools or services and are documented separately when unavailable.")
+    if evidence.git_url:
+        report.bullet("External Oracle execution, native Power BI validation, and demo-video recording require their respective tools or services and are documented separately when unavailable. The verified GitHub repository is recorded in the SRS handover section.")
+    else:
+        report.bullet("External Oracle execution, native Power BI validation, GitHub publication, and demo-video recording require their respective tools or services and are documented separately when unavailable.")
 
     report.heading("8. Final Assessment")
     report.paragraph(
@@ -1217,7 +1220,7 @@ def build_srs(evidence: Evidence) -> Path:
     for limitation in (
         "The dataset supports descriptive analysis and cannot prove causal relationships.",
         "The source documentation controls the meaning and units of source fields, including monthly income.",
-        "Native Oracle, Power BI, GitHub, and screen-recording outcomes require their respective external tools or services.",
+        "Native Oracle, Power BI, and screen-recording outcomes require their respective external tools or services.",
         "Small groups should be interpreted carefully because a single attrition event can materially change a percentage.",
     ):
         report.bullet(limitation)
@@ -1244,7 +1247,8 @@ def build_srs(evidence: Evidence) -> Path:
 
     report.heading("32. GitHub Repository Link")
     if evidence.git_url:
-        report.paragraph(f"Configured repository remote: {evidence.git_url}")
+        report.paragraph(f"Verified repository remote: {evidence.git_url}")
+        report.paragraph("The repository is private; provide the reviewer with access before assessment.")
     else:
         report.paragraph(
             "Repository publication has not been verified in this workspace. Add the actual verified GitHub URL only after authenticated publishing and accessibility checks succeed."
@@ -1293,9 +1297,14 @@ def build_srs(evidence: Evidence) -> Path:
         ],
         "Reproducibility and external-environment handover",
     )
-    report.paragraph(
-        "A GitHub URL and recording file remain intentionally absent until authenticated publication and a genuine screen recording are completed. The supplied README, status record, demo script, and acceptance report explain those next steps without claiming them as done."
-    )
+    if evidence.git_url:
+        report.paragraph(
+            f"Verified GitHub repository: {evidence.git_url}. A genuine recording file remains intentionally absent until a screen recording is completed. The supplied demo script and acceptance report explain that remaining step without claiming it as done."
+        )
+    else:
+        report.paragraph(
+            "A GitHub URL and recording file remain intentionally absent until authenticated publication and a genuine screen recording are completed. The supplied README, status record, demo script, and acceptance report explain those next steps without claiming them as done."
+        )
 
     target = DOCS_DIR / "SRS_Employee_Attrition_Analysis.docx"
     report.save(target)
