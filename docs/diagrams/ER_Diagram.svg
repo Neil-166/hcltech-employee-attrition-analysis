@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Employee Attrition Analysis entity relationship diagram</title>
+  <desc id="desc">Staging employee data feeds a fact employee attrition table, which has many-to-one relationships to department and job role dimensions.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#475569"/></marker>
+    <style>
+      .bg { fill:#F8FAFC; }
+      .title { font: 700 34px Arial, sans-serif; fill:#0F172A; }
+      .subtitle { font: 400 16px Arial, sans-serif; fill:#475569; }
+      .table { fill:#FFFFFF; stroke:#CBD5E1; stroke-width:2; rx:12; }
+      .head { fill:#0F172A; }
+      .headFact { fill:#0D9488; }
+      .htext { font:700 19px Arial, sans-serif; fill:#FFFFFF; }
+      .field { font:400 15px Arial, sans-serif; fill:#1E293B; }
+      .pk { font:700 15px Arial, sans-serif; fill:#0D9488; }
+      .fk { font:700 15px Arial, sans-serif; fill:#2563EB; }
+      .line { stroke:#475569; stroke-width:3; fill:none; marker-end:url(#arrow); }
+      .dash { stroke:#64748B; stroke-width:3; stroke-dasharray:9 7; fill:none; marker-end:url(#arrow); }
+      .cardinality { font:700 18px Arial, sans-serif; fill:#EA580C; }
+      .legend { font:400 14px Arial, sans-serif; fill:#475569; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1600" height="1000"/>
+  <text class="title" x="70" y="70">Employee Attrition Analysis — Entity Relationship Diagram</text>
+  <text class="subtitle" x="70" y="102">Oracle-compatible reporting schema | one snapshot row per employee</text>
+
+  <!-- staging -->
+  <rect class="table" x="75" y="185" width="350" height="455"/>
+  <path class="head" d="M87 185 H413 A12 12 0 0 1 425 197 V244 H75 V197 A12 12 0 0 1 87 185Z"/>
+  <text class="htext" x="100" y="222">STG_EMPLOYEE_ATTRITION</text>
+  <text class="field" x="100" y="275">Text-only CSV landing fields</text>
+  <text class="field" x="100" y="307">EmployeeNumber</text>
+  <text class="field" x="100" y="337">Attrition · Department · JobRole</text>
+  <text class="field" x="100" y="367">MonthlyIncome · YearsAtCompany</text>
+  <text class="field" x="100" y="397">Gender · OverTime · JobSatisfaction</text>
+  <text class="field" x="100" y="427">WorkLifeBalance · other IBM fields</text>
+  <text class="field" x="100" y="457">Source feature labels retained</text>
+  <line x1="100" y1="480" x2="400" y2="480" stroke="#E2E8F0" stroke-width="2"/>
+  <text class="legend" x="100" y="515">Purpose: validate malformed values before</text>
+  <text class="legend" x="100" y="537">numeric conversion and fact loading.</text>
+  <text class="legend" x="100" y="590">No primary key: duplicates remain visible</text>
+  <text class="legend" x="100" y="612">for data-quality checks.</text>
+
+  <!-- department -->
+  <rect class="table" x="540" y="180" width="330" height="245"/>
+  <path class="head" d="M552 180 H858 A12 12 0 0 1 870 192 V239 H540 V192 A12 12 0 0 1 552 180Z"/>
+  <text class="htext" x="565" y="217">DIM_DEPARTMENT</text>
+  <text class="pk" x="565" y="274">PK  DepartmentKey</text>
+  <text class="field" x="565" y="310">DepartmentName (unique)</text>
+  <line x1="565" y1="335" x2="842" y2="335" stroke="#E2E8F0" stroke-width="2"/>
+  <text class="legend" x="565" y="368">Includes the traceable “Unknown”</text>
+  <text class="legend" x="565" y="390">dimension member (key 0).</text>
+
+  <!-- job role -->
+  <rect class="table" x="540" y="560" width="330" height="245"/>
+  <path class="head" d="M552 560 H858 A12 12 0 0 1 870 572 V619 H540 V572 A12 12 0 0 1 552 560Z"/>
+  <text class="htext" x="565" y="597">DIM_JOB_ROLE</text>
+  <text class="pk" x="565" y="654">PK  JobRoleKey</text>
+  <text class="field" x="565" y="690">JobRoleName (unique)</text>
+  <line x1="565" y1="715" x2="842" y2="715" stroke="#E2E8F0" stroke-width="2"/>
+  <text class="legend" x="565" y="748">Includes the traceable “Unknown”</text>
+  <text class="legend" x="565" y="770">dimension member (key 0).</text>
+
+  <!-- fact -->
+  <rect class="table" x="1030" y="145" width="480" height="680"/>
+  <path class="headFact" d="M1042 145 H1498 A12 12 0 0 1 1510 157 V204 H1030 V157 A12 12 0 0 1 1042 145Z"/>
+  <text class="htext" x="1055" y="182">FACT_EMPLOYEE_ATTRITION</text>
+  <text class="pk" x="1055" y="238">PK  EmployeeNumber</text>
+  <text class="fk" x="1055" y="272">FK  DepartmentKey → DIM_DEPARTMENT</text>
+  <text class="fk" x="1055" y="306">FK  JobRoleKey → DIM_JOB_ROLE</text>
+  <line x1="1055" y1="326" x2="1480" y2="326" stroke="#E2E8F0" stroke-width="2"/>
+  <text class="field" x="1055" y="360">Attrition · AttritionFlag · EmployeeStatus</text>
+  <text class="field" x="1055" y="393">Age · AgeGroup · Gender</text>
+  <text class="field" x="1055" y="426">MonthlyIncome · SalaryBand · Outlier flag</text>
+  <text class="field" x="1055" y="459">YearsAtCompany · TenureGroup</text>
+  <text class="field" x="1055" y="492">OverTime · JobSatisfaction · WorkLifeBalance</text>
+  <text class="field" x="1055" y="525">TotalWorkingYears · DistanceFromHome</text>
+  <text class="field" x="1055" y="558">BusinessTravel · Education · MaritalStatus</text>
+  <text class="field" x="1055" y="591">PerformanceRating · Promotion history</text>
+  <line x1="1055" y1="618" x2="1480" y2="618" stroke="#E2E8F0" stroke-width="2"/>
+  <text class="legend" x="1055" y="652">Constraints enforce valid Yes/No attrition</text>
+  <text class="legend" x="1055" y="675">and safe numerical business rules.</text>
+  <text class="legend" x="1055" y="719">Views: KPI, department, tenure, salary,</text>
+  <text class="legend" x="1055" y="742">and employee analytics reporting.</text>
+
+  <!-- relationship arrows -->
+  <path class="dash" d="M425 413 C650 413, 750 455, 1030 455"/>
+  <text class="legend" x="655" y="435">validated load</text>
+  <path class="line" d="M870 303 C925 303, 955 303, 1030 303"/>
+  <text class="cardinality" x="892" y="285">1</text>
+  <text class="cardinality" x="990" y="285">0..*</text>
+  <path class="line" d="M870 681 C928 681, 956 627, 1030 627"/>
+  <text class="cardinality" x="892" y="661">1</text>
+  <text class="cardinality" x="977" y="610">0..*</text>
+
+  <text class="legend" x="70" y="925">Legend: PK = primary key, FK = foreign key. Dashed arrow is an ETL/load flow; solid arrows are one-to-many relationships.</text>
+  <text class="legend" x="70" y="953">The model is designed for transparent aggregate analysis; it is not an individual employee decision system.</text>
+</svg>

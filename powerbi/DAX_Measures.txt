@@ -1,0 +1,87 @@
+/*
+Employee Attrition Analysis — Power BI DAX measures
+
+Prerequisite: name the main imported query "Employee Analytics". The measure
+definitions are filter-aware: the Department and Gender slicers affect them.
+Format measures ending in "Rate" as Percentage with two decimal places.
+*/
+
+Total Employees =
+DISTINCTCOUNT ( 'Employee Analytics'[EmployeeNumber] )
+
+Attrited Employees =
+CALCULATE (
+    [Total Employees],
+    KEEPFILTERS ( 'Employee Analytics'[AttritionFlag] = 1 )
+)
+
+Retained Employees =
+CALCULATE (
+    [Total Employees],
+    KEEPFILTERS ( 'Employee Analytics'[AttritionFlag] = 0 )
+)
+
+Attrition Rate =
+DIVIDE ( [Attrited Employees], [Total Employees], 0 )
+
+Retention Rate =
+DIVIDE ( [Retained Employees], [Total Employees], 0 )
+
+Average Monthly Income =
+AVERAGE ( 'Employee Analytics'[MonthlyIncome] )
+
+Average Tenure =
+AVERAGE ( 'Employee Analytics'[YearsAtCompany] )
+
+Average Job Satisfaction =
+AVERAGE ( 'Employee Analytics'[JobSatisfaction] )
+
+Overtime Employees =
+CALCULATE (
+    [Total Employees],
+    KEEPFILTERS ( 'Employee Analytics'[OverTime] = "Yes" )
+)
+
+Overtime Attrited Employees =
+CALCULATE (
+    [Attrited Employees],
+    KEEPFILTERS ( 'Employee Analytics'[OverTime] = "Yes" )
+)
+
+Overtime Employee Attrition Rate =
+DIVIDE ( [Overtime Attrited Employees], [Overtime Employees], 0 )
+
+Non-Overtime Employee Attrition Rate =
+DIVIDE (
+    CALCULATE ( [Attrited Employees], KEEPFILTERS ( 'Employee Analytics'[OverTime] = "No" ) ),
+    CALCULATE ( [Total Employees], KEEPFILTERS ( 'Employee Analytics'[OverTime] = "No" ) ),
+    0
+)
+
+Median Monthly Income =
+MEDIAN ( 'Employee Analytics'[MonthlyIncome] )
+
+Salary Outlier Employees =
+CALCULATE (
+    [Total Employees],
+    KEEPFILTERS ( 'Employee Analytics'[MonthlyIncomeOutlier] = 1 )
+)
+
+Department Attrition Rank =
+RANKX (
+    ALLSELECTED ( 'Dim Department'[Department] ),
+    [Attrition Rate],
+    ,
+    DESC,
+    DENSE
+)
+
+Selected Employee Scope =
+IF (
+    ISFILTERED ( 'Dim Department'[Department] ) || ISFILTERED ( 'Employee Analytics'[Gender] ),
+    "Filtered employee population",
+    "All employees"
+)
+
+Attrition Rate Label =
+FORMAT ( [Attrition Rate], "0.00%" )

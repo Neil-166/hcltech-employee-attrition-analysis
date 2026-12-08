@@ -1,0 +1,4 @@
+Group,TotalEmployees,AttritedEmployees,RetainedEmployees,AttritionRate,SmallGroupFlag
+Non-Travel,150,12,138,8.0,False
+Travel_Rarely,1043,156,887,14.956855225311601,False
+Travel_Frequently,277,69,208,24.90974729241877,False

@@ -1,0 +1,29 @@
+{
+  "status": "ASSEMBLED",
+  "files": [
+    {
+      "name": "01_SRS_Employee_Attrition.docx",
+      "source": "docs/SRS_Employee_Attrition_Analysis.docx",
+      "bytes": 1009639,
+      "sha256": "6efa66e2e38485af3fbc8319b5e49b68191cdf6ca620ffbf9b8c89fe905c29ae"
+    },
+    {
+      "name": "02_Project_Presentation.pdf",
+      "source": "presentation/Employee_Attrition_Presentation.pdf",
+      "bytes": 653150,
+      "sha256": "95cf0f8f5f9179f1ab2288282f198a25c1434fc731ec1cfe09953e9f1a941280"
+    },
+    {
+      "name": "03_Python_Code_With_Output.pdf",
+      "source": "outputs/Python_Code_With_Output.pdf",
+      "bytes": 2279901,
+      "sha256": "f4b96ab9760bfc43dc73faa2c1878a8545afcacece166b070ac1472c3cba12e6"
+    },
+    {
+      "name": "04_Employee_Attrition_Dataset.csv",
+      "source": "data/processed/Employee_Attrition_Cleaned.csv",
+      "bytes": 315807,
+      "sha256": "c1cc9af226c03873b1b8762198e0035032afb37dfb839c31dbbd958283cbb662"
+    }
+  ]
+}

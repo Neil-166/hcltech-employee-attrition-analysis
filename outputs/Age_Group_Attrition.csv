@@ -1,0 +1,6 @@
+Group,TotalEmployees,AttritedEmployees,RetainedEmployees,AttritionRate,SmallGroupFlag
+Under 25,97,38,59,39.175257731958766,False
+25–34,554,112,442,20.216606498194945,False
+35–44,505,51,454,10.099009900990099,False
+45–54,245,25,220,10.204081632653061,False
+55 and above,69,11,58,15.942028985507244,False

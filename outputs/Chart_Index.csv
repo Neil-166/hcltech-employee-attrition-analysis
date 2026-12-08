@@ -1,0 +1,16 @@
+Chart,Path,Resolution
+01_attrition_donut.png,outputs/charts/01_attrition_donut.png,300 DPI
+02_department_attrition.png,outputs/charts/02_department_attrition.png,300 DPI
+03_tenure_attrition.png,outputs/charts/03_tenure_attrition.png,300 DPI
+04_salary_band_attrition.png,outputs/charts/04_salary_band_attrition.png,300 DPI
+05_age_group_attrition.png,outputs/charts/05_age_group_attrition.png,300 DPI
+06_job_role_attrition.png,outputs/charts/06_job_role_attrition.png,300 DPI
+07_overtime_attrition.png,outputs/charts/07_overtime_attrition.png,300 DPI
+08_job_satisfaction_attrition.png,outputs/charts/08_job_satisfaction_attrition.png,300 DPI
+09_work_life_balance_attrition.png,outputs/charts/09_work_life_balance_attrition.png,300 DPI
+10_monthly_income_distribution.png,outputs/charts/10_monthly_income_distribution.png,300 DPI
+11_income_by_attrition_boxplot.png,outputs/charts/11_income_by_attrition_boxplot.png,300 DPI
+12_correlation_heatmap.png,outputs/charts/12_correlation_heatmap.png,300 DPI
+13_business_travel_attrition.png,outputs/charts/13_business_travel_attrition.png,300 DPI
+14_gender_attrition.png,outputs/charts/14_gender_attrition.png,300 DPI
+15_distance_from_home_attrition.png,outputs/charts/15_distance_from_home_attrition.png,300 DPI

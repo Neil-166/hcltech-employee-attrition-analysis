@@ -1,0 +1,10 @@
+{
+  "run_utc": "2026-12-08T19:02:46.282583+00:00",
+  "raw_path": "/Users/neildua/Desktop/new project/data/raw/IBM_HR_Employee_Attrition.csv",
+  "raw_rows": 1470,
+  "raw_columns": 35,
+  "processed_rows": 1470,
+  "processed_columns": 42,
+  "chart_count": 15,
+  "overall_attrition_rate": 16.122448979591837
+}

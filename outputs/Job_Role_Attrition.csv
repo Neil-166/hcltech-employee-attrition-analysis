@@ -1,0 +1,10 @@
+Group,TotalEmployees,AttritedEmployees,RetainedEmployees,AttritionRate,SmallGroupFlag
+Sales Representative,83,33,50,39.75903614457831,False
+Laboratory Technician,259,62,197,23.93822393822394,False
+Human Resources,52,12,40,23.076923076923077,False
+Sales Executive,326,57,269,17.484662576687114,False
+Research Scientist,292,47,245,16.095890410958905,False
+Manufacturing Director,145,10,135,6.896551724137931,False
+Healthcare Representative,131,9,122,6.870229007633588,False
+Manager,102,5,97,4.901960784313726,False
+Research Director,80,2,78,2.5,False

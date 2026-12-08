@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="920" viewBox="0 0 1800 920" role="img" aria-labelledby="title desc">
+  <title id="title">Employee Attrition Analysis project architecture</title>
+  <desc id="desc">The IBM HR dataset moves through Python cleaning and feature engineering into Oracle SQL and Power BI before analytical insights, with validation across each stage.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 Z" fill="#2563EB"/></marker>
+    <marker id="orangeArrow" markerWidth="14" markerHeight="14" refX="11" refY="7" orient="auto"><path d="M0,0 L14,7 L0,14 Z" fill="#EA580C"/></marker>
+    <style>
+      .bg {fill:#F8FAFC}.title{font:700 35px Arial,sans-serif;fill:#0F172A}.sub{font:400 17px Arial,sans-serif;fill:#475569}.box{fill:#FFF;stroke:#CBD5E1;stroke-width:3;rx:18}.accent{fill:#E6FFFA;stroke:#0D9488;stroke-width:3;rx:18}.oracle{fill:#EFF6FF;stroke:#2563EB;stroke-width:3;rx:18}.pbi{fill:#FFF7ED;stroke:#EA580C;stroke-width:3;rx:18}.insight{fill:#F0FDF4;stroke:#16A34A;stroke-width:3;rx:18}.head{font:700 22px Arial,sans-serif;fill:#0F172A}.body{font:400 15px Arial,sans-serif;fill:#1E293B}.small{font:400 14px Arial,sans-serif;fill:#475569}.line{stroke:#2563EB;stroke-width:4;fill:none;marker-end:url(#arrow)}.qa{stroke:#EA580C;stroke-width:3;stroke-dasharray:10 8;fill:none;marker-end:url(#orangeArrow)}.pill{fill:#0F172A}.pilltxt{font:700 13px Arial,sans-serif;fill:#FFF}
+    </style>
+  </defs>
+  <rect class="bg" width="1800" height="920"/>
+  <text class="title" x="72" y="70">Employee Attrition Analysis — Project Architecture</text>
+  <text class="sub" x="72" y="104">Reproducible pipeline from IBM HR source data to responsible aggregate insights</text>
+
+  <rect class="box" x="75" y="245" width="235" height="255"/>
+  <rect class="pill" x="101" y="270" width="145" height="30" rx="15"/><text class="pilltxt" x="122" y="291">SOURCE DATA</text>
+  <text class="head" x="101" y="342">IBM HR Dataset</text>
+  <text class="body" x="101" y="378">Raw CSV retained</text>
+  <text class="body" x="101" y="405">35 original fields</text>
+  <text class="body" x="101" y="432">Schema + source record</text>
+  <text class="small" x="101" y="475">No invented employee rows</text>
+
+  <rect class="accent" x="375" y="210" width="255" height="325"/>
+  <rect class="pill" x="401" y="235" width="190" height="30" rx="15"/><text class="pilltxt" x="421" y="256">PYTHON PIPELINE</text>
+  <text class="head" x="401" y="307">Cleaning</text>
+  <text class="body" x="401" y="342">Types, duplicates,</text>
+  <text class="body" x="401" y="367">missingness, validation</text>
+  <text class="head" x="401" y="414">Feature Engineering</text>
+  <text class="body" x="401" y="449">Attrition flag, age,</text>
+  <text class="body" x="401" y="474">salary and tenure bands</text>
+  <text class="small" x="401" y="510">Cleaned CSV + analysis outputs</text>
+
+  <rect class="oracle" x="700" y="210" width="280" height="325"/>
+  <rect class="pill" x="726" y="235" width="130" height="30" rx="15"/><text class="pilltxt" x="746" y="256">ORACLE SQL</text>
+  <text class="head" x="726" y="307">Staging + Star Schema</text>
+  <text class="body" x="726" y="342">CSV loader → validate</text>
+  <text class="body" x="726" y="367">dimensions + fact table</text>
+  <text class="head" x="726" y="414">Views + Queries</text>
+  <text class="body" x="726" y="449">KPI, department, tenure,</text>
+  <text class="body" x="726" y="474">salary / employee analytics</text>
+  <text class="small" x="726" y="510">Native run requires Oracle access</text>
+
+  <rect class="pbi" x="1050" y="210" width="280" height="325"/>
+  <rect class="pill" x="1076" y="235" width="125" height="30" rx="15"/><text class="pilltxt" x="1096" y="256">POWER BI</text>
+  <text class="head" x="1076" y="307">HR Dashboard</text>
+  <text class="body" x="1076" y="342">DAX measures + theme</text>
+  <text class="body" x="1076" y="367">Power Query model</text>
+  <text class="head" x="1076" y="414">Interactive Reporting</text>
+  <text class="body" x="1076" y="449">Department + Gender</text>
+  <text class="body" x="1076" y="474">slicers and drill-down</text>
+  <text class="small" x="1076" y="510">Native PBIX requires Windows Desktop</text>
+
+  <rect class="insight" x="1400" y="245" width="300" height="255"/>
+  <rect class="pill" x="1426" y="270" width="170" height="30" rx="15"/><text class="pilltxt" x="1446" y="291">DELIVERABLES</text>
+  <text class="head" x="1426" y="342">Analytical Insights</text>
+  <text class="body" x="1426" y="378">KPIs, charts, findings</text>
+  <text class="body" x="1426" y="405">recommendations, report</text>
+  <text class="body" x="1426" y="432">viva-ready evidence</text>
+  <text class="small" x="1426" y="475">Association ≠ causation</text>
+
+  <path class="line" d="M310 372 H375"/><path class="line" d="M630 372 H700"/><path class="line" d="M980 372 H1050"/><path class="line" d="M1330 372 H1400"/>
+  <text class="small" x="320" y="345">preserve</text><text class="small" x="642" y="345">load + query</text><text class="small" x="992" y="345">model</text><text class="small" x="1342" y="345">communicate</text>
+
+  <rect class="box" x="315" y="670" width="1170" height="130"/>
+  <text class="head" x="350" y="718">Quality and reconciliation layer</text>
+  <text class="body" x="350" y="755">Data-quality checks · edge-case tests (missing tenure, salary outliers, single-employee departments) · KPI reconciliation across Python / Oracle / Power BI</text>
+  <text class="small" x="350" y="782">Unusual valid salary values are flagged for review, not automatically removed. All rates use the displayed group’s employee count as denominator.</text>
+  <path class="qa" d="M505 535 C505 600, 505 625, 505 670"/><path class="qa" d="M840 535 C840 600, 840 625, 840 670"/><path class="qa" d="M1190 535 C1190 600, 1190 625, 1190 670"/>
+  <text class="small" x="72" y="874">Design note: unavailable native tools are documented as pending rather than simulated. Diagram source: editable SVG in this folder.</text>
+</svg>

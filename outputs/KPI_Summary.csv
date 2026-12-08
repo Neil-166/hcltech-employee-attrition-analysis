@@ -1,0 +1,11 @@
+Metric,Value,Unit,Definition
+Total Employees,1470.0,employees,Count of processed employee records.
+Attrited Employees,237.0,employees,Employees with AttritionFlag = 1.
+Retained Employees,1233.0,employees,Employees with AttritionFlag = 0.
+Attrition Rate,16.122448979591837,%,Attrited Employees ÷ Total Employees × 100.
+Retention Rate,83.87755102040816,%,Retained Employees ÷ Total Employees × 100.
+Average Age,36.923809523809524,years,"Mean employee age, excluding missing values."
+Average Monthly Income,6502.931292517007,source units,Mean valid MonthlyIncome; source currency is undocumented.
+Average Tenure,7.0081632653061225,years,"Mean YearsAtCompany, excluding missing values."
+Average Job Satisfaction,2.7285714285714286,score (1–4),"Mean JobSatisfaction score, excluding missing values."
+Overtime Employee Attrition Rate,30.528846153846157,%,Attrited overtime employees ÷ overtime employees × 100.

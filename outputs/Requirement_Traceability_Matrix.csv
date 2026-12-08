@@ -1,0 +1,14 @@
+Requirement_ID,Requirement,Planned_Evidence,Status,Notes
+FR-01,Use verified IBM HR employee attrition data,data/DATA_SOURCE.md; data/raw/IBM_HR_Employee_Attrition.csv,PASS,"Source hash, 1,470 records, and 35 original columns verified."
+FR-02,Calculate attrition KPIs,outputs/KPI_Summary.csv; outputs/Manual_KPI_Verification.csv,PASS,Overall counts and rates reconcile to cleaned rows.
+FR-03,"Analyze attrition by department, tenure and salary band",outputs/Department_Attrition.csv; outputs/Tenure_Attrition.csv; outputs/Salary_Band_Attrition.csv,PASS,Group denominators are employee counts in each group.
+FR-04,Provide at least 12 charts,outputs/charts/; outputs/analysis_manifest.json,PASS,15 generated analytical charts are indexed in the manifest.
+FR-05,Provide Oracle-compatible implementation,sql/; scripts/validate_sql_powerbi_assets.py,PARTIAL,"DDL, load guide, queries, views, and static validation are present; native Oracle execution is NOT EXECUTED."
+FR-06,Provide Power BI HR dashboard materials,powerbi/; powerbi/Dashboard_Setup_Guide.md,PARTIAL,"DAX, Power Query, theme, dashboard spec, and preview are present; native PBIX authoring is BLOCKED by unavailable Power BI Desktop."
+FR-07,Test mandatory edge cases,outputs/test_results.csv; outputs/Test_Report.pdf,PASS,"All 16 automated tests cover missing tenure, salary outliers, single-employee departments, and additional safeguards."
+FR-08,"Deliver reports, presentation, viva material and demo guidance",docs/; presentation/; demo/; outputs/,PASS,"Reports, PPTX/PDF, viva PDF, and recording guidance are present; no unrecorded video is claimed."
+FR-09,Prepare four portal submission files,FINAL_SUBMISSION/; outputs/final_submission_validation.json,PASS,Exactly four checked portal files are present in FINAL_SUBMISSION/.
+FR-10,Supply reproducible source and GitHub-ready repository,README.md; scripts/; PROJECT_STATUS.md,PARTIAL,"Local repository and reproducible source are prepared; GitHub publishing requires authenticated, user-authorized remote creation."
+NFR-01,Reproducible execution,README.md; scripts/run_analysis.py; scripts/run_tests.py,PASS,"Pipeline, notebook, tests, document builders, and final checks are retained as source."
+NFR-02,Professional and accessible visual design,docs/; presentation/; powerbi/theme.json,PASS,"Navy, teal, slate corporate system with rendered visual QA evidence."
+NFR-03,Document unavailable external steps honestly,PROJECT_STATUS.md; docs/Viva_Preparation.pdf; demo/,PASS,"Oracle, PBIX, GitHub, and demo-video claims distinguish prepared assets from unavailable execution."

@@ -1,0 +1,6 @@
+Group,TotalEmployees,AttritedEmployees,RetainedEmployees,AttritionRate,SmallGroupFlag
+0–2 years,342,102,240,29.82456140350877,False
+3–5 years,434,60,374,13.82488479262673,False
+6–10 years,448,55,393,12.276785714285714,False
+11–20 years,180,12,168,6.666666666666667,False
+Above 20 years,66,8,58,12.121212121212121,False

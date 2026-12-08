@@ -1,0 +1,5 @@
+Scope,Group,AttritedEmployees,TotalEmployees,Arithmetic,CalculatedAttritionRate
+Overall,All employees,237,1470,237 ÷ 1470 × 100,16.122448979591837
+Department,Sales,92,446,92 ÷ 446 × 100,20.62780269058296
+Tenure group,0–2 years,102,342,102 ÷ 342 × 100,29.82456140350877
+Salary band,"Below 3,000",113,395,113 ÷ 395 × 100,28.607594936708864

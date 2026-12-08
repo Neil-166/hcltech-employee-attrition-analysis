@@ -1,0 +1,8 @@
+Metric,Value
+MonthlyIncome Q1,2911.0
+MonthlyIncome Q3,8379.0
+MonthlyIncome IQR,5468.0
+Lower IQR fence,-5291.0
+Upper IQR fence,16581.0
+Flagged salary outliers,114
+Policy,Flagged values are retained; valid unusual salaries are not removed.

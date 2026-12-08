@@ -1,0 +1,17 @@
+TestName,ExpectedResult,ActualResult,Status,DurationSeconds,Evidence
+TC-01 Missing tenure,"Missing tenure is retained, grouped as Unknown, and does not break KPI counting.",All assertions passed in pytest.,Passed,0.032,outputs/pytest_results.xml
+Exact duplicate row,A fully repeated employee record is removed once.,All assertions passed in pytest.,Passed,0.014,outputs/pytest_results.xml
+Duplicate employee ID,A repeated EmployeeNumber keeps the first source-order record.,All assertions passed in pytest.,Passed,0.013,outputs/pytest_results.xml
+Missing department,A blank department maps to Unknown and the employee remains counted.,All assertions passed in pytest.,Passed,0.012,outputs/pytest_results.xml
+Invalid attrition label,An invalid attrition label remains unknown rather than Yes or No.,All assertions passed in pytest.,Passed,0.017,outputs/pytest_results.xml
+Empty dataset,An empty valid-schema data set returns a safe unavailable rate.,All assertions passed in pytest.,Passed,0.014,outputs/pytest_results.xml
+Negative tenure and invalid salary,Negative tenure and non-positive salary become Unknown group values without deleting the employee.,All assertions passed in pytest.,Passed,0.015,outputs/pytest_results.xml
+Analytical CSV exports,The data-only pipeline creates readable required analytical CSVs with the verified schema.,All assertions passed in pytest.,Passed,0.451,outputs/pytest_results.xml
+Salary-band boundaries,Every salary-band boundary maps to the specified label.,All assertions passed in pytest.,Passed,0.000,outputs/pytest_results.xml
+Tenure-group boundaries,Every tenure-group boundary maps to the specified label.,All assertions passed in pytest.,Passed,0.000,outputs/pytest_results.xml
+Age-group boundaries,Every age-group boundary maps to the specified label.,All assertions passed in pytest.,Passed,0.000,outputs/pytest_results.xml
+TC-02 Salary outlier handling,The 1.5×IQR rule flags unusual income while retaining the record.,All assertions passed in pytest.,Passed,0.016,outputs/pytest_results.xml
+Derived-field order,The seven derived fields are appended in the published order.,All assertions passed in pytest.,Passed,0.015,outputs/pytest_results.xml
+KPI arithmetic,KPI totals and rates equal hand-checkable source-row arithmetic.,All assertions passed in pytest.,Passed,0.001,outputs/pytest_results.xml
+Zero denominator,A zero denominator returns unavailable rather than an error.,All assertions passed in pytest.,Passed,0.000,outputs/pytest_results.xml
+TC-03 Single-employee department,One-person departments yield exact 100% or 0% attrition rates and a small-group marker.,All assertions passed in pytest.,Passed,0.002,outputs/pytest_results.xml

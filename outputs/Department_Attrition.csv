@@ -1,0 +1,4 @@
+Group,TotalEmployees,AttritedEmployees,RetainedEmployees,AttritionRate,SmallGroupFlag
+Sales,446,92,354,20.62780269058296,False
+Human Resources,63,12,51,19.047619047619047,False
+Research & Development,961,133,828,13.839750260145681,False

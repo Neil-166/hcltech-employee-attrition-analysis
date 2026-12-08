@@ -1,0 +1,3 @@
+Group,TotalEmployees,AttritedEmployees,RetainedEmployees,AttritionRate,SmallGroupFlag
+Yes,416,127,289,30.528846153846157,False
+No,1054,110,944,10.436432637571158,False

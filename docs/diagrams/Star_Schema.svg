@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">Employee Attrition Analysis star-schema diagram</title>
+  <desc id="desc">A central employee attrition fact table links to department and job role dimensions, which support Power BI reporting views.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 Z" fill="#2563EB"/></marker>
+    <style>
+      .bg { fill:#F8FAFC; }.title { font:700 34px Arial,sans-serif; fill:#0F172A; }.sub { font:400 16px Arial,sans-serif; fill:#475569; }
+      .dim { fill:#FFFFFF; stroke:#2563EB; stroke-width:3; rx:16; }.fact { fill:#E6FFFA; stroke:#0D9488; stroke-width:4; rx:18; }.view { fill:#FFF7ED; stroke:#EA580C; stroke-width:3; rx:14; }
+      .head { font:700 24px Arial,sans-serif; fill:#0F172A; }.body { font:400 17px Arial,sans-serif; fill:#1E293B; }.small { font:400 14px Arial,sans-serif; fill:#475569; }.line { stroke:#2563EB; stroke-width:4; fill:none; marker-end:url(#arrow); }.dash { stroke:#EA580C; stroke-width:3; stroke-dasharray:10 8; fill:none; marker-end:url(#arrow); }.tag { font:700 15px Arial,sans-serif; fill:#EA580C; }
+    </style>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1600" height="1000"/>
+  <text class="title" x="70" y="72">Employee Attrition Analysis — Star Schema</text>
+  <text class="sub" x="70" y="105">Reporting model for Oracle SQL and Power BI | current employee snapshot grain</text>
+
+  <rect class="dim" x="95" y="275" width="365" height="250"/>
+  <text class="head" x="130" y="326">DIM_DEPARTMENT</text>
+  <line x1="130" y1="348" x2="425" y2="348" stroke="#BFDBFE" stroke-width="2"/>
+  <text class="body" x="130" y="388">DepartmentKey (PK)</text>
+  <text class="body" x="130" y="423">DepartmentName</text>
+  <text class="small" x="130" y="472">Filters department metrics</text>
+  <text class="small" x="130" y="496">and supports drill-down.</text>
+
+  <rect class="dim" x="95" y="645" width="365" height="245"/>
+  <text class="head" x="130" y="696">DIM_JOB_ROLE</text>
+  <line x1="130" y1="718" x2="425" y2="718" stroke="#BFDBFE" stroke-width="2"/>
+  <text class="body" x="130" y="758">JobRoleKey (PK)</text>
+  <text class="body" x="130" y="793">JobRoleName</text>
+  <text class="small" x="130" y="840">Supports role breakdowns</text>
+  <text class="small" x="130" y="864">within departments.</text>
+
+  <rect class="fact" x="600" y="205" width="510" height="590"/>
+  <text class="head" x="640" y="258">FACT_EMPLOYEE_ATTRITION</text>
+  <text class="tag" x="640" y="288">GRAIN: one employee snapshot</text>
+  <line x1="640" y1="310" x2="1070" y2="310" stroke="#99F6E4" stroke-width="2"/>
+  <text class="body" x="640" y="353">EmployeeNumber (PK)</text>
+  <text class="body" x="640" y="390">DepartmentKey · JobRoleKey (FKs)</text>
+  <text class="body" x="640" y="427">Attrition · AttritionFlag · Status</text>
+  <text class="body" x="640" y="464">Age / salary / tenure bands</text>
+  <text class="body" x="640" y="501">MonthlyIncome · OverTime</text>
+  <text class="body" x="640" y="538">JobSatisfaction · WorkLifeBalance</text>
+  <text class="body" x="640" y="575">Gender · BusinessTravel · Distance</text>
+  <text class="body" x="640" y="612">Other HR attributes for analysis</text>
+  <line x1="640" y1="642" x2="1070" y2="642" stroke="#99F6E4" stroke-width="2"/>
+  <text class="small" x="640" y="680">Canonical bands are derived from numeric source data</text>
+  <text class="small" x="640" y="706">to remain consistent with Python and Power BI.</text>
+
+  <rect class="view" x="1230" y="200" width="285" height="158"/>
+  <text class="head" x="1260" y="248">VW_ATTRITION_KPI</text>
+  <text class="small" x="1260" y="282">Totals, rates, averages,</text>
+  <text class="small" x="1260" y="306">overtime attrition rate</text>
+  <rect class="view" x="1230" y="425" width="285" height="198"/>
+  <text class="head" x="1260" y="473">GROUPED VIEWS</text>
+  <text class="small" x="1260" y="507">Department / tenure /</text>
+  <text class="small" x="1260" y="531">salary attrition views</text>
+  <text class="small" x="1260" y="565">with counts and rates</text>
+  <rect class="view" x="1230" y="690" width="285" height="150"/>
+  <text class="head" x="1260" y="738">VW_EMPLOYEE_ANALYTICS</text>
+  <text class="small" x="1260" y="772">Row-level reporting view</text>
+  <text class="small" x="1260" y="796">for BI import/reconciliation</text>
+
+  <path class="line" d="M460 400 C520 400, 538 400, 600 400"/>
+  <path class="line" d="M460 765 C530 765, 548 660, 600 660"/>
+  <path class="dash" d="M1110 325 C1160 325, 1170 280, 1230 280"/>
+  <path class="dash" d="M1110 490 C1160 490, 1170 524, 1230 524"/>
+  <path class="dash" d="M1110 650 C1160 650, 1170 765, 1230 765"/>
+  <text class="tag" x="1125" y="252">SQL reporting layer</text>
+  <text class="small" x="90" y="952">Solid arrows: dimension joins. Dashed arrows: reporting views. Power BI uses the same fact grain with Department and Gender slicers.</text>
+</svg>

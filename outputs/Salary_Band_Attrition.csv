@@ -1,0 +1,6 @@
+Group,TotalEmployees,AttritedEmployees,RetainedEmployees,AttritionRate,SmallGroupFlag
+"Below 3,000",395,113,282,28.607594936708864,False
+"3,000–5,999",519,66,453,12.716763005780345,False
+"6,000–9,999",275,33,242,12.0,False
+"10,000–14,999",148,20,128,13.513513513513514,False
+"15,000 and above",133,5,128,3.7593984962406015,False

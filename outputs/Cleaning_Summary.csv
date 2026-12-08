@@ -1,0 +1,13 @@
+Action,Count,Decision,Rationale
+Source rows,1470,Preserved raw file unchanged,The original CSV remains in data/raw.
+Trim text values,9,Applied,Removes accidental surrounding whitespace while retaining categories.
+Numeric conversion issues,0,Converted to missing,Non-numeric values cannot support numerical analysis.
+Exact duplicate rows removed,0,Removed,Fully repeated records would double-count employees.
+Duplicate EmployeeNumber records removed,0,Kept first source-order record,EmployeeNumber must identify one employee.
+Invalid EmployeeNumber values,0,Set invalid values to missing,Missing IDs are visible for review; records are retained.
+Invalid salary values,0,Set to missing,MonthlyIncome must be positive when supplied.
+Negative tenure values,0,Set to missing,YearsAtCompany cannot be negative.
+Invalid Attrition values,0,Set to missing,Only Yes and No are valid for the defined KPI.
+Missing Department values,0,Mapped to Unknown,Keeps the employee in headcount and makes the gap visible.
+Constant columns,3,Retained in cleaned CSV,Retained for source traceability; they are excluded from derived analysis.
+Final rows,1470,Produced,Analysis-ready employee records.

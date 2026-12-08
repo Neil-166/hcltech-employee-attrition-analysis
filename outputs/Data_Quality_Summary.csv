@@ -1,0 +1,19 @@
+Stage,Check,Count,Status,Notes
+Raw,Rows,1470,Pass,Record count.
+Raw,Columns,35,Pass,Column count.
+Raw,Missing values,0,Pass,Blank or null cell count.
+Raw,Missing tenure,0,Pass,YearsAtCompany missing values.
+Raw,Duplicate EmployeeNumber records,0,Pass,Records participating in a repeated nonblank identifier.
+Raw,Exact duplicate rows,0,Pass,Fully repeated records.
+Raw,Invalid salary values,0,Pass,MonthlyIncome values less than or equal to zero.
+Raw,Negative tenure,0,Pass,YearsAtCompany values below zero.
+Raw,Invalid Attrition values,0,Pass,Values other than Yes or No.
+Processed,Rows,1470,Pass,Record count.
+Processed,Columns,42,Pass,Column count.
+Processed,Missing values,0,Pass,Blank or null cell count.
+Processed,Missing tenure,0,Pass,YearsAtCompany missing values.
+Processed,Duplicate EmployeeNumber records,0,Pass,Records participating in a repeated nonblank identifier.
+Processed,Exact duplicate rows,0,Pass,Fully repeated records.
+Processed,Invalid salary values,0,Pass,MonthlyIncome values less than or equal to zero.
+Processed,Negative tenure,0,Pass,YearsAtCompany values below zero.
+Processed,Invalid Attrition values,0,Pass,Values other than Yes or No.

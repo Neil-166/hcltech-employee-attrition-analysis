@@ -1,0 +1,91 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "check": "exact_file_membership",
+      "expected": [
+        "01_SRS_Employee_Attrition.docx",
+        "02_Project_Presentation.pdf",
+        "03_Python_Code_With_Output.pdf",
+        "04_Employee_Attrition_Dataset.csv"
+      ],
+      "actual": [
+        "01_SRS_Employee_Attrition.docx",
+        "02_Project_Presentation.pdf",
+        "03_Python_Code_With_Output.pdf",
+        "04_Employee_Attrition_Dataset.csv"
+      ],
+      "passed": true
+    },
+    {
+      "check": "size:01_SRS_Employee_Attrition.docx",
+      "bytes": 1009639,
+      "limit_bytes": 104857600,
+      "passed": true
+    },
+    {
+      "check": "size:02_Project_Presentation.pdf",
+      "bytes": 653150,
+      "limit_bytes": 104857600,
+      "passed": true
+    },
+    {
+      "check": "size:03_Python_Code_With_Output.pdf",
+      "bytes": 2279901,
+      "limit_bytes": 104857600,
+      "passed": true
+    },
+    {
+      "check": "size:04_Employee_Attrition_Dataset.csv",
+      "bytes": 315807,
+      "limit_bytes": 104857600,
+      "passed": true
+    },
+    {
+      "check": "srs_docx_structure",
+      "passed": true
+    },
+    {
+      "check": "presentation_pdf_pages",
+      "expected": 18,
+      "actual": 18,
+      "passed": true
+    },
+    {
+      "check": "presentation_pdf_text",
+      "expected": "Employee Attrition",
+      "performed": false,
+      "passed": true
+    },
+    {
+      "check": "code_pdf_pages",
+      "minimum": 2,
+      "actual": 40,
+      "passed": true
+    },
+    {
+      "check": "code_pdf_text",
+      "expected": "Employee Attrition",
+      "performed": false,
+      "passed": true
+    },
+    {
+      "check": "dataset_dimensions",
+      "expected": {
+        "rows": 1470,
+        "columns": 42
+      },
+      "actual": {
+        "rows": 1470,
+        "columns": 42
+      },
+      "passed": true
+    },
+    {
+      "check": "dataset_attrited_count",
+      "expected": 237,
+      "actual": 237,
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Build and editor artifacts
+.tmp/
+tmp/
+rendered/
+.chart-data-*/
+.docbuild/
+.presentation-build/
+.qa/
+node_modules/
+node_modules
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets and local configuration
+.env
+.env.*
+
+# Power BI working files
+powerbi/.pbi/
+*.pbix.lock
+
+# Keep generated submission artifacts and intentional analytical outputs versionable.
